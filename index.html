@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>THUNDER LEAGUE PRO - ULTRA DOMINANCE EDITION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Prompt:wght@200;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #00d2ff;
+    --accent: #ffee00;
+    --space-bg: #01040f;
+    --glass: rgba(10, 20, 40, 0.9);
+    --gold: #ffd700;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
+    --danger: #ff4d4d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--space-bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    font-family: 'Prompt', sans-serif;
+    color: white;
+    padding: 20px 0;
+    overflow-x: hidden;
+}
+
+#stars { position: fixed; top:0; left:0; width:100%; height:100%; z-index: -1; }
+.star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle var(--duration) infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+.container {
+    width: 95vw;
+    max-width: 1200px;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 20px;
+    padding: 15px;
+    z-index: 10;
+    box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+header { text-align: center; margin-bottom: 20px; }
+.main-logo img { 
+    width: 100px; 
+    filter: drop-shadow(0 0 15px var(--primary));
+    animation: logoPulse 3s infinite ease-in-out;
+}
+@keyframes logoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+h1 { font-family: 'Bebas Neue'; font-size: 2.5rem; color: var(--accent); text-shadow: 0 0 20px rgba(255, 238, 0, 0.5); }
+
+.table-area { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: separate; border-spacing: 0 10px; min-width: 800px; }
+thead th { font-size: 0.8rem; color: var(--primary); border-bottom: 2px solid var(--primary); padding: 10px 5px; text-transform: uppercase; }
+
+tbody tr { background: rgba(255, 255, 255, 0.05); transition: 0.3s; position: relative; }
+
+/* --- 🏆 TOP 3 EXCLUSIVE EFFECTS --- */
+
+/* อันดับ 1: Golden Fire Aura (เด่นที่สุด) */
+tbody tr:nth-child(1) {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 69, 0, 0.3), rgba(255, 215, 0, 0.2));
+    border: 2px solid var(--gold);
+    animation: goldFire 1.5s infinite alternate;
+}
+tbody tr:nth-child(1) .pos { color: var(--gold); font-size: 2.2rem; text-shadow: 0 0 20px var(--gold); }
+tbody tr:nth-child(1) .team-name { color: #fff; text-shadow: 0 0 10px var(--gold); font-weight: 800; }
+tbody tr:nth-child(1) .team-name::before { content: "👑 "; }
+
+@keyframes goldFire {
+    0% { box-shadow: 0 0 10px var(--gold); }
+    100% { box-shadow: 0 0 35px #ff4500, inset 0 0 15px var(--gold); }
+}
+
+/* อันดับ 2: Silver Liquid Sheen */
+tbody tr:nth-child(2) {
+    border-left: 6px solid var(--silver);
+    background: rgba(192, 192, 192, 0.1);
+    overflow: hidden;
+}
+tbody tr:nth-child(2)::after {
+    content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: silverSheen 4s infinite;
+}
+@keyframes silverSheen { 0% { left: -100%; } 20% { left: 150%; } 100% { left: 150%; } }
+tbody tr:nth-child(2) .pos { color: var(--silver); font-size: 1.8rem; }
+
+/* อันดับ 3: Bronze Glow */
+tbody tr:nth-child(3) {
+    border-left: 6px solid var(--bronze);
+    background: rgba(205, 127, 50, 0.1);
+    box-shadow: inset 0 0 15px rgba(205, 127, 50, 0.2);
+}
+tbody tr:nth-child(3) .pos { color: var(--bronze); font-size: 1.6rem; }
+
+/* Table Content */
+td { padding: 12px 5px; text-align: center; vertical-align: middle; }
+.pos { font-family: 'Bebas Neue'; width: 50px; }
+.team-name { text-align: left; min-width: 180px; outline: none; }
+.team-logo-preview {
+    width: 48px; height: 48px; object-fit: contain;
+    border-radius: 10px; background: rgba(255,255,255,0.05);
+    border: 1px dashed var(--primary); transition: 0.3s;
+}
+.team-logo-preview:hover { transform: scale(1.2) rotate(5deg); border-style: solid; box-shadow: 0 0 15px var(--primary); }
+
+.highlight-col { color: var(--accent); font-weight: 800; font-size: 1.2rem; text-shadow: 0 0 10px rgba(255,238,0,0.3); }
+.y-card { background: #ffea00; color: #000; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+.r-card { background: #ff4d4d; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+
+/* Delete Button */
+.delete-btn {
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex; align-items: center; justify-content: center;
+}
+.delete-btn:hover { background: var(--danger); color: white; transform: rotate(90deg) scale(1.1); }
+
+.add-btn {
+    background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+    border: none; color: white; padding: 12px 30px;
+    border-radius: 50px; font-family: 'Prompt'; font-weight: 600;
+    cursor: pointer; transition: 0.3s; margin: 20px auto; display: block;
+    box-shadow: 0 5px 20px rgba(0,210,255,0.4);
+}
+.add-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,210,255,0.6); }
+
+input[type="file"] { display: none; }
+
+/* Mobile Optimization */
+@media screen and (max-width: 600px) {
+    thead th:nth-child(4), thead th:nth-child(8), thead th:nth-child(9), thead th:nth-child(11), thead th:nth-child(12) { display: none; }
+    tbody td:nth-child(4), tbody td:nth-child(8), tbody td:nth-child(9), tbody td:nth-child(11), tbody td:nth-child(12) { display: none; }
+    table { min-width: 450px; }
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<div class="container">
+    <header>
+        <div class="main-logo"><img src="t1.png" alt="Logo"></div>
+        <h1>THUNDER LEAGUE WING 3</h1>
+    </header>
+
+    <div class="table-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>LOGO</th>
+                    <th style="text-align:left">TEAM NAME</th>
+                    <th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>+/-</th>
+                    <th>🟨</th><th>🟥</th>
+                    <th>PTS</th>
+                    <th>ลบ</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                </tbody>
+        </table>
+    </div>
+
+    <button class="add-btn" onclick="addNewTeam()">+ เพิ่มทีมใหม่เข้าสู่ระบบ</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyBIZ4QHpGJqZ-Ick6lVJ13Kk_1p1VUIAkI",
+    authDomain: "thunder-league-30b50.firebaseapp.com",
+    databaseURL: "https://thunder-league-30b50-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "thunder-league-30b50",
+    storageBucket: "thunder-league-30b50.firebasestorage.app",
+    messagingSenderId: "671217507704",
+    appId: "1:671217507704:web:2a2412342aeb0fbaa07c8d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const leagueRef = ref(db, 'league_data_v15');
+
+// โหลดข้อมูลและแสดงผล
+onValue(leagueRef, (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+        const validData = data.filter(item => item !== null);
+        // เรียงลำดับ: PTS > DIFF > GF > RED(น้อยกว่าดีกว่า)
+        validData.sort((a,b) => (b.pts - a.pts) || (b.diff - a.diff) || (b.gf - a.gf) || (a.red - b.red));
+        render(validData);
+    }
+});
+
+function render(data) {
+    const tbody = document.getElementById("table-body");
+    tbody.innerHTML = "";
+    data.forEach((item, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td class="pos">${i+1}</td>
+            <td>
+                <label for="upload-${i}">
+                    <img src="${item.logo}" class="team-logo-preview" id="preview-${i}" title="เปลี่ยนโลโก้">
+                </label>
+                <input type="file" id="upload-${i}" accept="image/*" onchange="handleLogoUpload(event, ${i})">
+            </td>
+            <td class="team-name" contenteditable="true" onblur="syncData()">${item.name}</td>
+            <td contenteditable="true" onblur="syncData()">${item.p}</td>
+            <td contenteditable="true" onblur="syncData()">${item.w}</td>
+            <td contenteditable="true" onblur="syncData()">${item.d}</td>
+            <td contenteditable="true" onblur="syncData()">${item.l}</td>
+            <td contenteditable="true" onblur="syncData()" style="color:#00ff88;">${item.gf}</td>
+            <td contenteditable="true" onblur="syncData()" style="color:#ff4d4d;">${item.ga}</td>
+            <td style="color:#aaa;">${item.gf - item.ga}</td>
+            <td><span class="y-card" contenteditable="true" onblur="syncData()">${item.yellow || 0}</span></td>
+            <td><span class="r-card" contenteditable="true" onblur="syncData()">${item.red || 0}</span></td>
+            <td class="highlight-col">${item.pts}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteTeam(${i})">✕</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// ฟังก์ชันซิงค์ข้อมูล
+window.syncData = function() {
+    const rows = document.querySelectorAll('#table-body tr');
+    let newData = Array.from(rows).map(row => {
+        const c = row.cells;
+        const w = parseInt(c[4].innerText) || 0;
+        const d = parseInt(c[5].innerText) || 0;
+        const gf = parseInt(c[7].innerText) || 0;
+        const ga = parseInt(c[8].innerText) || 0;
+        return {
+            logo: row.querySelector('.team-logo-preview').src,
+            name: c[2].innerText,
+            p: parseInt(c[3].innerText) || 0,
+            w: w, d: d, l: parseInt(c[6].innerText) || 0,
+            gf: gf, ga: ga, diff: gf - ga,
+            yellow: parseInt(c[10].innerText) || 0,
+            red: parseInt(c[11].innerText) || 0,
+            pts: (w * 3) + d
+        };
+    });
+    // เรียงก่อนเซฟเพื่อความชัวร์
+    newData.sort((a,b) => (b.pts - a.pts) || (b.diff - a.diff) || (b.gf - a.gf) || (a.red - b.red));
+    set(leagueRef, newData);
+};
+
+// ฟังก์ชันเพิ่มทีม
+window.addNewTeam = function() {
+    onValue(leagueRef, (snapshot) => {
+        let data = snapshot.val() || [];
+        data.push({ name: "ระบุชื่อทีม", logo: "https://cdn-icons-png.flaticon.com/512/1828/1828884.png", p:0, w:0, d:0, l:0, gf:0, ga:0, diff:0, yellow:0, red:0, pts:0 });
+        set(leagueRef, data);
+    }, { onlyOnce: true });
+};
+
+// ฟังก์ชันลบทีม
+window.deleteTeam = function(index) {
+    if(confirm("ยืนยันการลบทีมนี้ออกจากตาราง?")) {
+        onValue(leagueRef, (snapshot) => {
+            let data = snapshot.val() || [];
+            data.splice(index, 1);
+            set(leagueRef, data);
+        }, { onlyOnce: true });
+    }
+};
+
+// ฟังก์ชันอัปโหลดโลโก้
+window.handleLogoUpload = function(event, index) {
+    const file = event.target.files[0];
+    if (file) {
+        if (file.size > 150000) { alert("ไฟล์ใหญ่เกินไป! (จำกัด 150KB)"); return; }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            document.getElementById(`preview-${index}`).src = e.target.result;
+            syncData();
+        };
+        reader.readAsDataURL(file);
+    }
+};
+
+// Starry BG
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.width = star.style.height = Math.random() * 2.5 + 'px';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+    starsContainer.appendChild(star);
+}
+</script>
+</body>
+</html>
